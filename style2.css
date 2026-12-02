@@ -1,0 +1,393 @@
+/* ===== PREMIUM LOGIN BACKGROUND ===== */
+
+#login {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 22% 45%, rgba(255,255,255,.85), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.65), transparent 30%),
+        linear-gradient(125deg, #dce9ff 0%, #edf4ff 48%, #d5e4ff 100%);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Subtle background decoration */
+
+#login::before,
+#login::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#login::before {
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    left: -130px;
+    background: rgba(255,255,255,.30);
+    filter: blur(8px);
+}
+
+#login::after {
+    width: 500px;
+    height: 500px;
+    right: -200px;
+    bottom: -260px;
+    background: rgba(75,130,255,.10);
+    filter: blur(15px);
+}
+
+/* ===== LOGIN LAYOUT ===== */
+
+.lg-wrap {
+    width: min(1240px, 94%);
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(35px, 6vw, 95px);
+    padding: 45px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.lg-art {
+    flex: 1 1 55%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-vector-art {
+    width: 100%;
+    max-width: 690px;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 22px 30px rgba(38,75,145,.12));
+}
+
+/* ===== LOGIN CARD ===== */
+
+.lg-card {
+    flex: 0 1 410px;
+    width: 100%;
+    max-width: 410px;
+    padding: 42px 34px 30px;
+    border-radius: 26px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(255,255,255,.95);
+    box-shadow:
+        0 25px 70px rgba(36,74,145,.13),
+        0 5px 18px rgba(36,74,145,.05);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    position: relative;
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.lg-card:hover {
+    box-shadow:
+        0 30px 80px rgba(36,74,145,.17),
+        0 8px 22px rgba(36,74,145,.07);
+}
+
+/* ===== FORM LABELS ===== */
+
+.lg-card label {
+    display: block;
+    color: #172b5d;
+    font-weight: 750;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+/* ===== INPUT FIELDS ===== */
+
+#lu,
+#lp {
+    width: 100%;
+    min-height: 54px;
+    box-sizing: border-box;
+    border: 1px solid #dce6fb;
+    border-radius: 14px;
+    background: #f7f9ff;
+    color: #172b5d;
+    padding: 14px 16px;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+#lu:hover,
+#lp:hover {
+    border-color: #b8cbf5;
+    background: #fff;
+}
+
+#lu:focus,
+#lp:focus {
+    background: #fff;
+    border-color: #3168ee;
+    box-shadow: 0 0 0 4px rgba(49,104,238,.12);
+}
+
+/* ===== PASSWORD VISIBILITY ===== */
+
+#eye {
+    cursor: pointer;
+    color: #7183ad;
+    transition: color .2s ease, transform .2s ease;
+}
+
+#eye:hover,
+#eye.on {
+    color: #245be8;
+}
+
+#eye:active {
+    transform: scale(.92);
+}
+
+/* ===== LOGIN BUTTON ===== */
+
+#lb {
+    width: 100%;
+    min-height: 55px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(115deg, #1748d8, #3477ff);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    box-shadow: 0 10px 22px rgba(37,91,225,.23);
+    cursor: pointer;
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease;
+}
+
+#lb:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(37,91,225,.30);
+    filter: brightness(1.06);
+}
+
+#lb:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#lb:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* ===== ERROR MESSAGE ===== */
+
+#le:not(:empty) {
+    display: block;
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    color: #b42318;
+    background: #fff1f0;
+    border: 1px solid #ffd4d0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===== LOGIN LOADING INDICATOR ===== */
+
+#pb.on {
+    background: #e7efff;
+    border-radius: 20px;
+}
+
+/* ===== ARTWORK FINISH ===== */
+
+#dpm-premium-art {
+    overflow: visible;
+}
+
+#dpm-premium-art .dpm-gold-scale {
+    filter: drop-shadow(0 5px 9px rgba(186,125,12,.18));
+}
+
+#dpm-premium-art .dpm-gold-light {
+    stroke-dasharray: 45 220;
+    animation: dpmLoginGoldShine 4s linear infinite;
+}
+
+@keyframes dpmLoginGoldShine {
+    from { stroke-dashoffset: 265; opacity: .25; }
+    50%  { opacity: .95; }
+    to   { stroke-dashoffset: 0; opacity: .25; }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 900px) {
+    .lg-wrap {
+        flex-direction: column;
+        gap: 22px;
+        padding: 35px 18px;
+    }
+
+    .lg-art {
+        flex: none;
+        width: 100%;
+    }
+
+    .lg-vector-art {
+        max-width: 490px;
+        max-height: 390px;
+    }
+
+    .lg-card {
+        flex: none;
+        max-width: 430px;
+    }
+}
+
+@media (max-width: 520px) {
+    .lg-wrap {
+        width: 100%;
+        padding: 22px 16px;
+        gap: 12px;
+    }
+
+    .lg-vector-art {
+        max-height: 270px;
+    }
+
+    .lg-card {
+        padding: 32px 23px 25px;
+        border-radius: 21px;
+    }
+
+    #lu,
+    #lp {
+        min-height: 50px;
+    }
+
+    #lb {
+        min-height: 51px;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    #dpm-premium-art .dpm-gold-light {
+        animation: none;
+    }
+
+    .lg-card,
+    #lb,
+    #lu,
+    #lp {
+        transition: none;
+    }
+}
+
+
+
+/* ==========================================================
+   DPMS PREMIUM 3D FINANCIAL ILLUSTRATION
+   ========================================================== */
+
+/* Main illustration depth */
+#dpm-premium-art {
+    overflow: visible !important;
+    isolation: isolate;
+    filter:
+        drop-shadow(0 20px 25px rgba(27, 53, 99, .14))
+        drop-shadow(0 5px 9px rgba(27, 53, 99, .08));
+    transition: filter .4s ease;
+}
+
+/* GOLD BALANCE SCALE */
+#dpm-premium-art .dpm-gold-scale {
+    filter:
+        drop-shadow(0 5px 4px rgba(112, 69, 5, .35))
+        drop-shadow(0 0 8px rgba(255, 196, 55, .20));
+}
+
+/* Metallic gold reflections */
+#dpm-premium-art .dpm-gold-light {
+    opacity: .95;
+    filter:
+        drop-shadow(0 0 3px rgba(255, 255, 225, .95))
+        drop-shadow(0 0 8px rgba(255, 211, 102, .55));
+}
+
+/* CALCULATOR - actual SVG group */
+#dpm-premium-art g[transform^="rotate(-13 275 395)"] {
+    filter:
+        drop-shadow(0 13px 12px rgba(22, 42, 78, .25))
+        drop-shadow(0 3px 4px rgba(25, 55, 100, .12));
+}
+
+/* Calculator screen depth */
+#dpm-premium-art rect[fill="url(#dpmScreen)"] {
+    filter:
+        drop-shadow(0 2px 3px rgba(12, 80, 55, .20));
+}
+
+/* Calculator buttons */
+#dpm-premium-art rect[fill="url(#dpmButtonBlue)"] {
+    filter:
+        drop-shadow(0 3px 3px rgba(20, 57, 145, .28));
+}
+
+/* SECURITY SHIELD - corrected actual SVG selector */
+#dpm-premium-art g[transform="translate(460 150) scale(.82)"] {
+    filter:
+        drop-shadow(0 8px 8px rgba(12, 42, 110, .35))
+        drop-shadow(0 0 10px rgba(44, 105, 235, .22));
+}
+
+/* Gold coins */
+#dpm-premium-art g[transform="translate(105 123)"] {
+    filter:
+        drop-shadow(0 3px 3px rgba(116, 73, 8, .28));
+}
+
+/* Improve SVG edge rendering */
+#dpm-premium-art path,
+#dpm-premium-art rect,
+#dpm-premium-art circle,
+#dpm-premium-art ellipse,
+#dpm-premium-art polygon {
+    shape-rendering: geometricPrecision;
+}
+
+/* Refined hover effect */
+@media (hover: hover) {
+    #dpm-premium-art:hover {
+        filter:
+            drop-shadow(0 23px 28px rgba(27, 53, 99, .17))
+            drop-shadow(0 7px 12px rgba(27, 53, 99, .10));
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    #dpm-premium-art,
+    #dpm-premium-art * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* DPMS PREMIUM 3D ILLUSTRATION END */
